@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page1">
+        <!-- Tulisan kiri -->
+        <div class="left-text">
+            <h1>Hi, Birthday Boy!! 💛</h1>
+            <p>Do you want to see your gifts?</p>
+            <div class="buttons">
+                <button class="no">No</button>
+                <button class="yes" onclick="goToNextPage()">Yess</button>
+            </div>
+        </div>
+
+        <!-- Photobooth strip di kanan (Film strip) -->
+        <div class="photobooth-strip">
+            <div class="photo"><img src="i1.jpeg" alt="Foto 1"></div>
+            <div class="photo"><img src="i2.jpeg" alt="Foto 2"></div>
+            <div class="photo"><img src="i3.jpeg" alt="Foto 3"></div>
+        </div>
+    </div>
+
+    <script>
+    function goToNextPage() {
+        window.location.href = "index2.html";
+    }
+    </script>
+</body>
+</html>

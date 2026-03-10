@@ -1,0 +1,155 @@
+body, html {
+    margin:0;
+    padding:0;
+    font-family: 'Dancing Script', cursive;
+}
+
+.page1 {
+    position: relative;
+    width:100%;
+    height:100vh;
+    background-color: #FFF176; /* kuning cerah */
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:50px;
+}
+
+/* Tulisan kiri */
+.left-text {
+    color: #000;
+    max-width: 50%;
+}
+
+.left-text h1 {
+    font-size:60px;
+    margin-bottom:20px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+
+.left-text p {
+    font-size:24px;
+    margin-bottom:20px;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.15);
+}
+
+.buttons button {
+    padding: 12px 30px;
+    margin-right:15px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.buttons .yes {
+    background-color:#FFB300;
+    color:#000;
+}
+
+.buttons .yes:hover { background-color:#FFA000; }
+
+.buttons .no {
+    background-color:#ccc;
+    color:#000;
+}
+
+.buttons .no:hover { background-color:#aaa; }
+
+/* Photobooth strip – Film Strip Miring ke kanan */
+.photobooth-strip {
+    display:flex;
+    flex-direction: column;
+    gap:12px;
+    padding:10px;
+    background-color:#000; /* strip film hitam */
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    transform: rotate(10deg); /* strip miring ke kanan */
+    transform-origin: top left;
+}
+
+/* Lubang film di strip */
+.photobooth-strip::before,
+.photobooth-strip::after {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:20px;
+    left:0;
+}
+
+.photobooth-strip::before {
+    top:0;
+    background: repeating-linear-gradient(
+        to right,
+        #000 0 10px,
+        #fff 10px 20px
+    );
+}
+
+.photobooth-strip::after {
+    bottom:0;
+    background: repeating-linear-gradient(
+        to right,
+        #000 0 10px,
+        #fff 10px 20px
+    );
+}
+
+/* Foto di strip */
+.photobooth-strip .photo {
+    width:140px;
+    height:140px;
+    overflow:hidden;
+    border:5px solid #fff; /* bingkai putih film */
+    position: relative;
+}
+
+.photobooth-strip .photo img {
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.photobooth-strip .photo img:hover {
+    transform: scale(1.1);
+}
+
+/* Tambahkan “lubang film” di sisi kiri-kanan tiap foto */
+.photobooth-strip .photo::before,
+.photobooth-strip .photo::after {
+    content:"";
+    position:absolute;
+    width:10px;
+    height:100%;
+    background:#000;
+    border-radius:50%;
+    top:0;
+}
+
+.photobooth-strip .photo::before { left:-10px; }
+.photobooth-strip .photo::after { right:-10px; }
+@media (max-width: 600px){
+
+.photobooth-strip {
+    transform: rotate(10deg) scale(0.8);
+}
+
+.photobooth-strip .photo{
+    width:100px;
+    height:100px;
+}
+
+.left-text h1{
+    font-size:36px;
+}
+
+.left-text p{
+    font-size:18px;
+}
+
+}

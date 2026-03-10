@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Ucapan</title>
+<link rel="stylesheet" href="style2.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page2">
+
+        <!-- Kertas di tengah -->
+        <div class="paper">
+            <h1>Happy Birthday my love 💛 </h1>
+            <p>
+                Honey 💛,
+Selamat ulang tahun ke-18! I hope your day is filled with happiness, laughter, and all the things that make you smile.
+Kamu selalu membuat aku bahagia, perhatian, dan jadi alasan aku tersenyum setiap hari.
+May every dream you have come true, dan semoga langkahmu selalu penuh keberanian, kesuksesan, dan cinta.
+Terima kasih sudah jadi kamu yang manis, setia, dan selalu berusaha untuk aku.
+Aku bersyukur banget bisa kenal sama kamu 💛🌻
+Happy birthday, my love! Semoga tahun ini menjadi awal dari petualangan terbaikmu.
+            </p>
+        </div>
+
+       
+        <!-- Tombol Next -->
+        <button class="next-btn" onclick="goToNextPage()">Next ➜</button>
+
+        <!-- Pinggir kertas bunga matahari -->
+        <div class="sunflower-left"></div>
+        <div class="sunflower-right"></div>
+
+    </div>
+
+    <script>
+    // Fungsi membuat bunga matahari jatuh
+    function createSunflower() {
+        const flower = document.createElement('div');
+        flower.classList.add('sunflower-fall');
+        flower.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+        flower.style.animationDuration = (3 + Math.random()*2) + 's';
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 5000);
+    }
+
+    setInterval(createSunflower, 500);
+    for(let i=0;i<10;i++){ createSunflower(); }
+
+    // Fungsi Next
+    function goToNextPage() {
+        window.location.href = "index3.html";
+    }
+    </script>
+</body>
+</html>
